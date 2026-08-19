@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Manager 24 - Setup</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Titillium Web', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Top Section Container -->
+    <div>
+        <!-- Navbar -->
+        <nav class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="bg-red-600 text-black font-black px-2 py-1 rounded text-xl tracking-tighter transform -skew-x-12">
+                        F1
+                    </div>
+                    <span class="font-bold text-lg tracking-wider">MANAGER 24 <span
+                            class="text-xs font-normal text-zinc-400">/ SETUP FINDER</span></span>
+                </div>
+                <span class="text-xs font-mono bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full border border-zinc-700">
+                    Park Zenos
+                </span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 mt-8 mb-16">
+
+            <!-- Hero Section -->
+            <div
+                class="flex flex-col lg:flex-row items-center justify-between gap-10 mb-12 border-b border-zinc-800 pb-10">
+
+                <!-- Text & Search Area -->
+                <div class="w-full lg:w-1/2 space-y-6">
+                    <div>
+                        <h1
+                            class="text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-tight">
+                            Circuit Setup <br> <span class="text-red-500">Database</span>
+                        </h1>
+                        <p class="text-zinc-400 mt-3 text-base md:text-lg max-w-xl">
+                            Optimalkan performa tim lu dengan setelan aerodynamic & suspensi terbaik untuk setiap
+                            sirkuit di F1 Manager 2024.
+                        </p>
+                    </div>
+
+                    <!-- Input Search -->
+                    <div class="max-w-md">
+                        <label for="searchInput"
+                            class="text-xs uppercase font-bold text-zinc-400 tracking-wider mb-2 block">
+                            Cari Sirkuit
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="searchInput" onkeyup="searchCircuit()"
+                                placeholder="Ketik Monaco, Monza..."
+                                class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 transition shadow-inner">
+                            <span class="absolute right-4 top-4 text-zinc-500">🔍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Max & Lewis -->
+                <div class="w-full lg:w-1/2 flex justify-center lg:justify-end">
+                    <div
+                        class="relative w-full max-w-lg aspect-[16/10] overflow-hidden rounded-2xl border-2 border-zinc-800 shadow-2xl group">
+                        <img src="img/maxlewis.png" alt="Max Verstappen dan Lewis Hamilton di F1 Paddock"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent">
+                        </div>
+                        <!-- Legend text -->
+                        <div class="absolute bottom-4 left-5">
+                            <p
+                                class="text-white font-black text-xl tracking-tight uppercase transform -skew-x-12 bg-red-600 px-3 py-1 inline-block">
+                                The Rivals
+                            </p>
+                            <p class="text-zinc-200 text-xs mt-1 font-mono">Max Verstappen vs Lewis Hamilton</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="setupGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800 bg-zinc-900/50 pt-10 pb-8 text-sm text-zinc-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 pb-8 border-b border-zinc-800/60">
+
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="bg-red-600 text-black font-black px-1.5 py-0.5 rounded text-base tracking-tighter transform -skew-x-12">
+                            F1
+                        </div>
+                        <span class="font-bold text-white tracking-wider text-base">SETUP FINDER</span>
+                    </div>
+                    <p class="text-xs text-zinc-500 leading-relaxed max-w-sm">
+                        Preset setup untuk game F1 Manager 2024. Dibuat untuk membantu para race engineer meracik car
+                        balance optimal di setiap Grand Prix.
+                    </p>
+                </div>
+
+                <!-- Social Media -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-200">Social Media</h3>
+                    <div class="flex flex-col gap-2.5 text-xs font-medium">
+                        <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@bayyy8297?is_from_webapp=1&sender_device=pc" target="_blank"
+                            class="flex items-center gap-2.5 text-zinc-400 hover:text-white transition w-fit group">
+                            <div
+                                class="w-6 h-6 bg-zinc-800 rounded-md flex items-center justify-center group-hover:bg-zinc-700 transition">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.68 6.34 6.34 0 0 0 9.34 22a6.34 6.34 0 0 0 6.34-6.34V9.27a8.16 8.16 0 0 0 4.91 1.6V7.42a4.85 4.85 0 0 1-1-.73z" />
+                                </svg>
+                            </div>
+                            <span>TikTok</span>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/cch3onma?igsh=MTV0b24zdXFkNGN2NW" target="_blank"
+                            class="flex items-center gap-2.5 text-zinc-400 hover:text-pink-400 transition w-fit group">
+                            <div
+                                class="w-6 h-6 bg-zinc-800 rounded-md flex items-center justify-center group-hover:bg-zinc-700 transition">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </div>
+                            <span>Instagram</span>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/share/19DTD22tFT/" target="_blank"
+                            class="flex items-center gap-2.5 text-zinc-400 hover:text-blue-400 transition w-fit group">
+                            <div
+                                class="w-6 h-6 bg-zinc-800 rounded-md flex items-center justify-center group-hover:bg-zinc-700 transition">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </div>
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Credit -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-200">Developer</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Coded with ❤️ for F1 Manager Community.
+                    </p>
+                    <div>
+                        <a href="https://github.com/zenosvoldigoad22" target="_blank"
+                            class="inline-flex items-center gap-2 text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-2 rounded-lg border border-zinc-700 transition group">
+                            <svg class="w-4 h-4 fill-current text-zinc-400 group-hover:text-white transition"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                            <span>GitHub Repository</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-600">
+                <p>© 2026 F1 Manager Setup Finder. Fan-made website.</p>
+                <p class="text-center md:text-right max-w-md">
+                    This website is unofficial and is not associated in any way with Formula 1 or Frontier
+                    Developments.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sirkuit
+        const setups = [
+            {
+                name: "Bahrain",
+                grandPrix: "Bahrain Grand Prix",
+                country: "BH",
+                fw: "4.5°",
+                rw: "11°",
+                arb: "6:4",
+                camber: "-3.35°",
+                toe: "0.35°"
+            },
+            {
+                name: "Saudi",
+                grandPrix: "Saudi Grand Prix",
+                country: "SD",
+                fw: "7°",
+                rw: "11°",
+                arb: "9:1",
+                camber: "-3.5°",
+                toe: "0°"
+            },
+            {
+                name: "Australia",
+                grandPrix: "Australian Grand Prix",
+                country: "AU",
+                fw: "8°",
+                rw: "13°",
+                arb: "7:3",
+                camber: "-3.15°",
+                toe: "0.65°"
+            },
+            {
+                name: "Japan",
+                grandPrix: "Japanese Grand Prix",
+                country: "JP",
+                fw: "7°",
+                rw: "13°",
+                arb: "5:5",
+                camber: "-3.5°",
+                toe: "0°"
+            },
+            {
+                name: "China",
+                grandPrix: "Chinese Grand Prix",
+                country: "CN",
+                fw: "3°",
+                rw: "11.5°",
+                arb: "2:8",
+                camber: "-2.8°",
+                toe: "0.8°"
+            },
+            {
+                name: "Miami",
+                grandPrix: "Miami Grand Prix",
+                country: "MI",
+                fw: "7.5°",
+                rw: "13.5°",
+                arb: "3:7",
+                camber: "-3.5°",
+                toe: "0.35°"
+            },
+            {
+                name: "Imola",
+                grandPrix: "Italian Grand Prix",
+                country: "IT",
+                fw: "6.5°",
+                rw: "13°",
+                arb: "4:6",
+                camber: "-3.5°",
+                toe: "0°"
+            },
+            {
+                name: "Monaco",
+                grandPrix: "Monaco Grand Prix",
+                country: "MC",
+                fw: "10°",
+                rw: "16°",
+                arb: "8:2",
+                camber: "-3.35°",
+                toe: "0.65°"
+            },
+            {
+                name: "Canada",
+                grandPrix: "Canadian Grand Prix",
+                country: "CA",
+                fw: "3.5°",
+                rw: "12°",
+                arb: "2:8",
+                camber: "-3.15°",
+                toe: "0.8°"
+            },
+            {
+                name: "Spain",
+                grandPrix: "Spanish Grand Prix",
+                country: "SP",
+                fw: "8.5°",
+                rw: "14°",
+                arb: "7:3",
+                camber: "-3.25°",
+                toe: "0.8°"
+            },
+            {
+                name: "Austria",
+                grandPrix: "Austria Grand Prix",
+                country: "AT",
+                fw: "5°",
+                rw: "13°",
+                arb: "1:9",
+                camber: "-3.1°",
+                toe: "0.8°"
+            },
+            {
+                name: "Silverstone",
+                grandPrix: "British Grand Prix",
+                country: "BR",
+                fw: "6°",
+                rw: "11.5°",
+                arb: "9:1",
+                camber: "-3.25°",
+                toe: "0.35°"
+            },
+            {
+                name: "Hungaroring",
+                grandPrix: "Hungaria Grand Prix",
+                country: "HU",
+                fw: "9.5°",
+                rw: "15°",
+                arb: "2:8",
+                camber: "-3.2°",
+                toe: "0.75°"
+            },
+            {
+                name: "Belgium",
+                grandPrix: "Belgium Grand Prix",
+                country: "BE",
+                fw: "3°",
+                rw: "9.5°",
+                arb: "4:6",
+                camber: "-3.4°",
+                toe: "0.6°"
+            },
+            {
+                name: "Netherlands",
+                grandPrix: "Netherlands Grand Prix",
+                country: "NE",
+                fw: "9.5°",
+                rw: "13.5°",
+                arb: "6:4",
+                camber: "-3.15°",
+                toe: "0.9°"
+            },
+            {
+                name: "Monza",
+                grandPrix: "Italian Grand Prix",
+                country: "IT",
+                fw: "1°",
+                rw: "9°",
+                arb: "1:9",
+                camber: "-3°",
+                toe: "0.9°"
+            },
+            {
+                name: "Baku",
+                grandPrix: "Baku Grand Prix",
+                country: "BA",
+                fw: "1.5°",
+                rw: "10.5°",
+                arb: "3:7",
+                camber: "-2.95°",
+                toe: "0.85°"
+            },
+            {
+                name: "Singapore",
+                grandPrix: "Singapore Grand Prix",
+                country: "SI",
+                fw: "8°",
+                rw: "15.5°",
+                arb: "8:2",
+                camber: "-2.75°",
+                toe: "1°"
+            },
+            {
+                name: "USA Austin",
+                grandPrix: "Austin Grand Prix",
+                country: "US",
+                fw: "8°",
+                rw: "13°",
+                arb: "2:8",
+                camber: "-3.45°",
+                toe: "0.25°"
+            },
+            {
+                name: "Mexico",
+                grandPrix: "Mexico Grand Prix",
+                country: "ME",
+                fw: "6.5°",
+                rw: "13°",
+                arb: "2:8",
+                camber: "-3.45°",
+                toe: "0.35°"
+            },
+            {
+                name: "Brazil",
+                grandPrix: "Sao Paulo Grand Prix",
+                country: "BR",
+                fw: "5°",
+                rw: "13°",
+                arb: "1:9",
+                camber: "-3.1°",
+                toe: "0.8°"
+            },
+            {
+                name: "Las Vegas",
+                grandPrix: "Las Vegas Grand Prix",
+                country: "US",
+                fw: "0°",
+                rw: "10.5°",
+                arb: "1:9",
+                camber: "-3°",
+                toe: "0.55°"
+            },
+            {
+                name: "Qatar",
+                grandPrix: "Qatar Grand Prix",
+                country: "QA",
+                fw: "8°",
+                rw: "13°",
+                arb: "7:3",
+                camber: "-3.35°",
+                toe: "0.9°"
+            },
+            {
+                name: "Abu Dhabi",
+                grandPrix: "Abu Dhabi Grand Prix",
+                country: "UAE",
+                fw: "5°",
+                rw: "13°",
+                arb: "1:9",
+                camber: "-3.1°",
+                toe: "0.8°"
+            },
+        ];
+
+        function renderCards(data) {
+            const grid = document.getElementById('setupGrid');
+            grid.innerHTML = '';
+
+            if (data.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 text-zinc-600 border-2 border-dashed border-zinc-800 rounded-2xl bg-zinc-900/50">
+                        <span class="text-4xl block mb-3">🚷</span>
+                        Sirkuit yang lu cari gak ada bro. Coba kata kunci lain.
+                    </div>`;
+                return;
+            }
+
+            data.forEach(item => {
+                grid.innerHTML += `
+                    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 hover:border-red-500/50 transition duration-300 relative overflow-hidden group shadow-lg flex flex-col">
+                        
+                        <!-- Track Header -->
+                        <div class="flex justify-between items-start mb-5 border-b border-zinc-800 pb-4">
+                            <div>
+                                <h2 class="text-2xl font-black text-white flex items-center gap-2.5">
+                                    <span class="text-3xl">${item.country}</span> ${item.name}
+                                </h2>
+                                <p class="text-xs text-zinc-400 mt-1 uppercase tracking-wider">${item.grandPrix}</p>
+                            </div>
+                        </div>
+
+                        <!-- Parameter Grid -->
+                        <div class="space-y-3 font-mono text-sm flex-grow">
+                            <div class="flex justify-between items-center bg-zinc-950 px-4 py-2.5 rounded-lg border border-zinc-800/50 hover:bg-zinc-800/30 transition">
+                                <span class="text-zinc-400 text-xs uppercase tracking-wide">Front Wing</span>
+                                <span class="text-red-400 font-bold text-base">${item.fw}</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-zinc-950 px-4 py-2.5 rounded-lg border border-zinc-800/50 hover:bg-zinc-800/30 transition">
+                                <span class="text-zinc-400 text-xs uppercase tracking-wide">Rear Wing</span>
+                                <span class="text-red-400 font-bold text-base">${item.rw}</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-zinc-950 px-4 py-2.5 rounded-lg border border-zinc-800/50 hover:bg-zinc-800/30 transition">
+                                <span class="text-zinc-400 text-xs uppercase tracking-wide">Anti-Roll Bar</span>
+                                <span class="text-amber-400 font-bold text-base">${item.arb}</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-zinc-950 px-4 py-2.5 rounded-lg border border-zinc-800/50 hover:bg-zinc-800/30 transition">
+                                <span class="text-zinc-400 text-xs uppercase tracking-wide">Tyre Camber</span>
+                                <span class="text-sky-400 font-bold text-base">${item.camber}</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-zinc-950 px-4 py-2.5 rounded-lg border border-zinc-800/50 hover:bg-zinc-800/30 transition">
+                                <span class="text-zinc-400 text-xs uppercase tracking-wide">Toe</span>
+                                <span class="text-sky-400 font-bold text-base">${item.toe}</span>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+            });
+        }
+
+        function searchCircuit() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = setups.filter(s =>
+                s.name.toLowerCase().includes(query) ||
+                s.grandPrix.toLowerCase().includes(query)
+            );
+            renderCards(filtered);
+        }
+
+        renderCards(setups);
+    </script>
+</body>
+
+</html>
